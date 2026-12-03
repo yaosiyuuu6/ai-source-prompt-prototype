@@ -226,6 +226,7 @@
       let selectedFiles = [];
       let resultTabs = [];
       const resultFrames = new Map();
+      const resultPageVersion = Date.now().toString(36);
       const taskSnapshots = new Map();
       const promptView = document.createElement("div");
       promptView.className = "prompt-view";
@@ -322,7 +323,7 @@
             const frame = document.createElement("iframe");
             frame.className = "results-frame";
             frame.title = `找源结果_${fileName}`;
-            frame.src = `./ai-source-results-mock.html?embedded=1&file=${encodeURIComponent(fileName)}`;
+            frame.src = `./ai-source-results-mock.html?embedded=1&file=${encodeURIComponent(fileName)}&v=${resultPageVersion}`;
             resultFrames.set(fileName, frame);
             content.appendChild(frame);
           }
